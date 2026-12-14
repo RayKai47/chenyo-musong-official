@@ -21,7 +21,7 @@ export type SiteInfo = {
   fax: string;
   email: string;
   address: string;
-  /** 聯絡頁顯示用，例如在地址後面加上（憶聲電子） */
+  /** 聯絡頁顯示用：地址後面加上的括號備註（例如大樓名稱），不需要就留空 */
   addressNote?: string;
   mapEmbedUrl: string;
   description: string;
