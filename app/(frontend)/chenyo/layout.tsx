@@ -1,31 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_TC } from "next/font/google";
-import Nav from "@/shared/components/Nav";
-import Footer from "@/shared/components/Footer";
-import { COMPANY } from "@/shared/lib/site";
-import "@/shared/styles/chenyo.css";
+import { Header } from "@/shared/components/chenyo/layout/Header";
+import { Footer } from "@/shared/components/chenyo/layout/Footer";
+import { getSite } from "@/shared/lib/chenyo/data";
+// 樣式：tokens.css 是全站色票（換色只改這裡），其餘依區塊分檔
+import "@/shared/styles/chenyo/tokens.css";
+import "@/shared/styles/chenyo/base.css";
+import "@/shared/styles/chenyo/layout.css";
+import "@/shared/styles/chenyo/hex.css";
+import "@/shared/styles/chenyo/pages.css";
+import "@/shared/styles/chenyo/home.css";
+import "@/shared/styles/chenyo/services.css";
+import "@/shared/styles/chenyo/about.css";
+import "@/shared/styles/chenyo/contact.css";
 
-const noto = Noto_Sans_TC({ weight: ["300", "400", "700"], subsets: ["latin"], display: "swap", variable: "--font-noto" });
+const FONTS =
+  "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Montserrat:wght@500;600&display=swap";
 
-export const metadata: Metadata = {
-  title: { default: COMPANY, template: `%s｜${COMPANY}` },
-  description: "辰銪科技有限公司：專業軟體、硬體、韌體系統整合研發，提供客製化研發與生產服務。",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: { default: site.name, template: `%s｜${site.name}` },
+    description: site.description,
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#f4f7f9",
+  themeColor: "#05182a",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function ChenyoLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite();
   return (
-    <html lang="zh-Hant" className={noto.variable}>
+    // 要換主題：加上 data-theme="light"（色票見 shared/styles/chenyo/tokens.css）
+    <html lang="zh-Hant">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href={FONTS} />
+      </head>
       <body>
-        <Nav />
+        <Header brand={site.brand} nav={site.nav} />
         <main>{children}</main>
-        <Footer />
+        <Footer site={site} />
       </body>
     </html>
   );

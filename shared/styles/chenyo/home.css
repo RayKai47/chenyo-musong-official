@@ -1,0 +1,77 @@
+/* ===== 辰銪：首頁（輪播 banner、服務蜂巢、斜切照片條） ===== */
+
+/* --- 輪播 banner --- */
+.hero{min-height:min(860px,100vh);display:flex;align-items:center;color:#fff;background:var(--hero-bg);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,transparent 62%,var(--orange) 62%,var(--orange) 78%,transparent 78%)}
+.hslides{position:absolute;inset:0;background:var(--hero-bg)}
+.hs{position:absolute;inset:0;background:var(--img) right center/auto 100% no-repeat;opacity:0;transform:scale(1.05);transition:opacity 1.2s ease,transform 7s ease-out}
+.hs.on{opacity:1;transform:scale(1)}
+.hbg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--shade),.99) 0%,rgba(var(--shade),.95) 36%,rgba(var(--shade),.55) 62%,rgba(var(--shade),.2) 100%),linear-gradient(0deg,rgba(var(--shade),.6),rgba(var(--shade),0) 30%)}
+.hhex{position:absolute;right:0;top:0;height:100%;width:28%;pointer-events:none}
+.hhex polygon{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.6}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:110px;padding-bottom:110px}
+.hcopy{max-width:600px}
+.hcopy>*{transition:opacity .6s ease,transform .6s ease}
+.hcopy.out>.tag,.hcopy.out>h1,.hcopy.out>.lead{opacity:0;transform:translateY(12px)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.24em;color:var(--orange);font-weight:700}
+.hero h1{margin-top:24px;font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.42;letter-spacing:.08em;color:#fff}
+.hero h1 em{font-style:normal;white-space:nowrap;color:var(--orange)}
+.hero .lead{margin-top:26px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
+.hpager{position:absolute;z-index:2;right:max(32px,calc((100vw - 1180px)/2 + 32px));bottom:36px;display:flex;align-items:center;gap:16px;font-family:var(--latin);font-size:12px;color:rgba(255,255,255,.55)}
+.hpager b{color:#fff;font-weight:600}
+.hpager .bar{width:96px;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.hpager .bar i{position:absolute;inset:0;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+.hpager .bar i.run{animation:hprog var(--dur,6.5s) linear forwards}
+@keyframes hprog{to{transform:scaleX(1)}}
+.hpager button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.hpager button:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hpager svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.scroll{position:absolute;z-index:2;left:max(32px,calc((100vw - 1180px)/2 + 32px));bottom:36px;display:flex;align-items:center;gap:12px;font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.7);text-decoration:none}
+.scroll i{width:16px;height:26px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;position:relative}
+.scroll i::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:#fff;border-radius:2px;animation:sd 1.8s ease-in-out infinite}
+@keyframes sd{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.hs{transition:opacity .3s;transform:none}.scroll i::after{animation:none}}
+@media(max-width:760px){
+ .hero{min-height:640px}
+ .hbg{background:linear-gradient(90deg,rgba(var(--shade),.95),rgba(var(--shade),.72)),linear-gradient(0deg,rgba(var(--shade),.6),rgba(var(--shade),0) 40%)}
+ .hs{background-size:cover;background-position:75% center}
+ .hpager{right:20px;bottom:22px;gap:10px}
+ .hpager .bar{width:56px}
+ .scroll{font-size:0;gap:0;left:20px;bottom:24px}
+ .hhex{width:55%;opacity:.3}
+ .hero .wrap{padding-top:150px;padding-bottom:110px}
+}
+
+/* --- 六大服務領域（蜂巢） --- */
+.hx{padding:110px 0 60px}
+.hx .wrap{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:center}
+.hx .wrap>*{min-width:0}
+@media(max-width:1000px){.hx .wrap{grid-template-columns:1fr}}
+@media(max-width:760px){.hx{padding:70px 0 30px}}
+
+/* --- 斜切照片條 --- */
+.slant{background:var(--block-slant);color:#fff;padding:0;overflow:hidden;position:relative}
+.slant::before{content:"";position:absolute;left:0;bottom:0;width:38%;height:6px;background:var(--orange);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.slant .wrap{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;min-height:460px}
+.slant .lead2{color:rgba(255,255,255,.78)}
+.strip{display:flex;height:460px;margin-right:calc(-1 * max(32px,(100vw - 1180px)/2 + 32px))}
+.strip a{flex:1;position:relative;margin-left:-40px;clip-path:polygon(60px 0,100% 0,calc(100% - 60px) 100%,0 100%);text-decoration:none;color:#fff;overflow:hidden;transition:flex .5s ease}
+.strip a:first-child{margin-left:0}
+.strip a:last-child{clip-path:polygon(60px 0,100% 0,100% 100%,0 100%)}
+.strip a div{position:absolute;inset:0;background:var(--img) center/cover;transition:transform .6s}
+.strip a::after{content:"";position:absolute;inset:0;background:var(--strip-overlay)}
+.strip a:hover{flex:1.5}
+.strip a:hover div{transform:scale(1.05)}
+.strip span{position:absolute;left:36px;width:max-content;bottom:28px;white-space:nowrap;z-index:1;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.4;transition:transform .5s}
+.strip span b{display:block;font-family:var(--latin);font-size:12px;color:var(--orange);letter-spacing:.16em;font-weight:600}
+.strip span i{display:block;font-style:normal;font-weight:400;font-size:12px;color:rgba(255,255,255,.75);margin-top:2px;transition:opacity .3s}
+.strip:hover a:not(:hover) span i{opacity:0}
+@media(max-width:1000px){.slant .wrap{grid-template-columns:1fr;padding-top:70px}.strip{height:340px;margin-right:-32px}}
+@media(max-width:760px){
+ .strip{height:auto;flex-direction:column;margin:0 -20px}
+ .strip a,.strip a:first-child,.strip a:last-child{margin:0 0 -26px;height:150px;flex:none;clip-path:polygon(0 0,100% 26px,100% 100%,0 calc(100% - 26px))}
+ .strip a:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 26px))}
+ .strip a:hover{flex:none}
+ .strip span{left:24px;bottom:34px}
+ .slant .wrap{padding-bottom:0}
+}

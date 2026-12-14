@@ -1,0 +1,39 @@
+/* ===== 辰銪：關於我們（經營理念電路圖） ===== */
+.values{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 320px)}
+.values.hexbg::before{-webkit-mask:linear-gradient(90deg,transparent 0%,#000 60%),linear-gradient(180deg,transparent 0,#000 320px);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0%,#000 60%),linear-gradient(180deg,transparent 0,#000 320px);mask-composite:intersect}
+.vmap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.vmap .lead2{max-width:30em}
+.vlist{list-style:none;margin:34px 0 0;padding:0}
+.vlist li{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:14px 0 14px 14px;border-top:1px solid var(--line);position:relative;cursor:default;transition:background .25s}
+.vlist li:last-child{border-bottom:1px solid var(--line)}
+.vlist li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--vivid);transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.vlist li:last-child::before{background:var(--orange)}
+.vlist li.on{background:var(--hl-bg)}.vlist li.on::before{transform:none}
+.vlist b{font-family:var(--latin);font-weight:600;font-size:13px;color:var(--accent-text);letter-spacing:.06em;padding-top:3px}
+.vlist li:last-child b{color:var(--orange)}
+.vlist h3{font-size:17px;color:var(--title);display:flex;align-items:baseline;gap:10px;margin:0}
+.vlist h3 small{font-family:var(--latin);font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--en-ink);text-transform:uppercase}
+.vlist p{grid-column:2;font-size:14px;color:var(--mut);line-height:1.7;margin:0}
+.vdia{position:relative;aspect-ratio:560/487;filter:var(--vdia-drop)}
+.vdia .in{position:absolute;inset:0;background-color:var(--vdia-bg);background-image:linear-gradient(var(--vdia-grid) 1px,transparent 1px),linear-gradient(90deg,var(--vdia-grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;box-shadow:var(--vdia-edge);clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.vdia>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.vdia .wire{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-linejoin:round;transition:stroke .25s}
+.vdia .wire.on{stroke:var(--vivid)}
+.vdia .wire.o.on{stroke:var(--orange)}
+.vdia .stub{fill:none;stroke:var(--stub);stroke-width:1.2}
+.vdia .pad{fill:var(--pad)}
+.vdia .pulse{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:16 600;animation:vflow 3.4s linear infinite}
+@keyframes vflow{from{stroke-dashoffset:616}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.vdia .pulse{display:none}}
+.vdia .hub{fill:#fff;stroke:var(--orange);stroke-opacity:.55;stroke-width:1.4}
+.vn{position:absolute;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--node-bg);border:1px solid var(--node-border);border-radius:4px;box-shadow:var(--node-shadow);transition:border-color .25s,transform .25s,box-shadow .25s}
+.vn .badge{width:34px;height:38px}
+.vn .badge svg{width:16px;height:16px}
+.vn b{display:block;font-size:14.5px;color:var(--title);line-height:1.3;white-space:nowrap}
+.vn small{display:block;font-family:var(--latin);font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--en-ink);text-transform:uppercase;white-space:nowrap}
+.vn.o .badge{background:var(--orange)}
+.vn.on{border-color:var(--vivid);transform:translateY(-2px)}
+.vn.o.on{border-color:var(--orange)}
+@media(max-width:1000px){.vn{gap:8px;padding:0 8px}.vn small{display:none}.vn b{font-size:13px}.vn .badge{width:28px;height:32px}}
+@media(max-width:900px){.vmap{grid-template-columns:1fr;gap:40px}}
+@media(max-width:560px){.vn{padding:0 6px;gap:6px}.vn b{font-size:11.5px}.vn .badge{width:22px;height:25px}.vn .badge svg{width:12px;height:12px}}

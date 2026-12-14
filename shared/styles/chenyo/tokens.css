@@ -1,0 +1,130 @@
+/* =====================================================================
+   辰銪：設計色票（design tokens）
+   全站的顏色都在這裡。換色、調深淺只要改這個檔案，其他 CSS 不用動。
+
+   目前使用：深藍主題（:root）。
+   預留：淺色主題（[data-theme="light"]），色值取自 B+ 淺色設計稿，尚未逐頁驗收。
+   要啟用其他主題：在 app/(frontend)/chenyo/layout.tsx 的 <html> 加上 data-theme="light"，
+   或複製下面一整組、改名成新主題再填色。
+   ===================================================================== */
+:root{
+ color-scheme:dark;
+ /* 品牌點綴：只用品牌藍與橘 */
+ --vivid:#2b89d9;            /* 品牌藍（深色底上提亮） */
+ --vivid-hover:#1f78c6;
+ --orange:#ec7a12;
+ --orange-hover:#d66a06;
+
+ /* 底色與文字 */
+ --bg:#05182a;               /* 頁面底色 */
+ --bg2:#071f35;              /* 交錯區塊底色 */
+ --surf:#0a2740;             /* 卡片 */
+ --surf2:#0d2d48;            /* 地圖等次要底 */
+ --line:#163a58;             /* 分隔線、邊框 */
+ --ink:#eaf1f7;              /* 內文 */
+ --mut:#9fb2c4;              /* 次要文字 */
+ --title:#f4f3f0;            /* 標題 */
+ --accent-text:#5aa8ea;      /* 英文小標、編號等藍色文字 */
+ --en-ink:#7891a8;           /* 中文標題旁的英文小字 */
+
+ /* 大色塊（深石油藍） */
+ --shade:5,24,42;            /* 照片遮罩用的 RGB */
+ --hero-bg:#05182a;
+ --block:linear-gradient(120deg,#05182a 0%,#06263f 60%,#0a3350 100%);
+ --block-meet:linear-gradient(110deg,#05182a 0%,#06263f 60%,#0a3350 100%);
+ --block-slant:linear-gradient(115deg,#05182a 0%,#06263f 60%,#0a3350 100%);
+ --phead-photo-overlay:linear-gradient(100deg,rgba(5,24,42,.96) 0%,rgba(6,30,50,.88) 45%,rgba(8,38,63,.45) 100%);
+ --phead-border:1px solid var(--line);
+ --cta-overlay:linear-gradient(rgba(5,24,42,.72),rgba(5,24,42,.86));
+ --strip-overlay:linear-gradient(180deg,rgba(5,24,42,0) 40%,rgba(5,24,42,.88) 100%);
+ --bstrip-overlay:var(--strip-overlay);
+ --fb-tint:linear-gradient(90deg,rgba(5,24,42,.2),rgba(5,24,42,0));
+ --about-fade:linear-gradient(180deg,rgba(5,24,42,0) 0%,var(--bg) 100%);
+ --footer-bg:#03111e;
+
+ /* 導覽列 */
+ --nav-pill:rgba(3,17,30,.45);
+ --hdr-bg:rgba(5,24,42,.9);
+ --hdr-shadow:0 1px 0 var(--line);
+ --hdr-brand:#fff;
+ --hdr-link:rgba(255,255,255,.7);
+ --hdr-link-hover:#fff;
+ --hdr-link-hover-bg:rgba(255,255,255,.06);
+
+ /* 卡片 */
+ --card-border:1px solid var(--line);
+ --card-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px rgba(0,0,0,.5);
+ --step-shadow:inset 0 0 0 1px var(--line);
+ --input-bg:var(--bg2);
+ --ok-bg:rgba(90,168,234,.12);
+ --hl-bg:rgba(255,255,255,.03);
+
+ /* 六角形 */
+ --hexbg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='208' viewBox='0 0 120 208'%3E%3Cpath d='M60 0l60 34.6v69.3L60 138.6 0 103.9V34.6zM0 103.9v69.3M120 103.9v69.3M0 173.2l60 34.6 60-34.6' fill='none' stroke='%23ffffff' stroke-opacity='.045'/%3E%3C/svg%3E");
+ --hex-drop:none;
+ --hex-photo-drop:none;
+ --hex-border:#1a4566;
+ --hex-fill:linear-gradient(180deg,#0b2c48,#06263f);
+ --hex-hover-fill:linear-gradient(160deg,#1d6fb8,#0f4f8a);
+ --hex-photo-border:#1a4566;
+ --deco-line:#1a4566;
+ --deco-lw-fill:var(--bg);
+ --num-stroke:#2a5578;       /* 大號空心編號（A 版） */
+ --num-stroke-c:#3a6a8e;     /* 大號空心編號（C 版） */
+
+ /* 標籤與膠囊 */
+ --tag-bg:#0d2d48;
+ --tag-bg-odd:#0d2d48;
+ --tag-bg-even:#0d2d48;
+ --tag-ink:#8cc4f2;
+ --chip-bg:linear-gradient(135deg,rgba(11,108,192,.24),rgba(10,127,158,.16));
+ --chip-hover-bg:linear-gradient(135deg,rgba(11,108,192,.38),rgba(10,127,158,.26));
+ --chip-border:rgba(90,168,234,.5);
+ --chip-ink:#f4f3f0;
+ --chip-hover-ink:#fff;
+ --chip-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 10px rgba(0,0,0,.35);
+ --chip-label:var(--accent-text);
+
+ /* 關於我們：經營理念電路圖 */
+ --vdia-drop:none;
+ --vdia-bg:#061c30;
+ --vdia-grid:rgba(255,255,255,.035);
+ --vdia-edge:inset 0 0 0 1px var(--line);
+ --wire:#1f4a6b;
+ --stub:#163a58;
+ --pad:#2a5578;
+ --node-bg:var(--surf);
+ --node-border:var(--line);
+ --node-shadow:none;
+}
+
+/* ---------- 預留：淺色主題（目前未使用） ---------- */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --vivid:#0b6cc0;--vivid-hover:#095aa3;
+ --bg:#f4f7fa;--bg2:#fff;--surf:#fff;--surf2:#e6edf3;--line:#e1e7ee;
+ --ink:#17283a;--mut:#5f7082;--title:#0d2f4a;--accent-text:#0b6cc0;--en-ink:#9aaabb;
+ --shade:6,38,63;--hero-bg:#06263f;
+ --block:linear-gradient(120deg,#06263f 0%,#0b4862 55%,#0e6782 100%);
+ --block-meet:linear-gradient(110deg,#06263f 0%,#0b4862 60%,#0a7f9e 100%);
+ --block-slant:linear-gradient(115deg,#06263f 0%,#0d3556 60%,#0a4673 100%);
+ --phead-photo-overlay:linear-gradient(100deg,rgba(6,38,63,.96) 0%,rgba(11,72,98,.88) 45%,rgba(14,103,130,.4) 100%);
+ --phead-border:0;
+ --cta-overlay:linear-gradient(rgba(6,38,63,.6),rgba(6,38,63,.72));
+ --strip-overlay:linear-gradient(180deg,rgba(6,38,63,0) 45%,rgba(6,38,63,.85) 100%);
+ --bstrip-overlay:linear-gradient(180deg,rgba(6,38,63,.05),rgba(6,38,63,.86));
+ --fb-tint:linear-gradient(90deg,rgba(11,108,192,.18),rgba(11,108,192,0));
+ --about-fade:none;--footer-bg:#06263f;
+ --nav-pill:rgba(6,38,63,.32);--hdr-bg:rgba(255,255,255,.95);--hdr-shadow:0 1px 0 var(--line),0 6px 20px rgba(10,40,80,.06);
+ --hdr-brand:#0d2f4a;--hdr-link:#5f7082;--hdr-link-hover:#0d2f4a;--hdr-link-hover-bg:rgba(11,108,192,.06);
+ --card-border:0;--card-shadow:0 14px 40px rgba(10,60,120,.10);--step-shadow:0 6px 18px rgba(10,60,120,.06);
+ --input-bg:#f4f7fa;--ok-bg:rgba(11,108,192,.08);--hl-bg:#f3f8fd;
+ --hexbg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='208' viewBox='0 0 120 208'%3E%3Cpath d='M60 0l60 34.6v69.3L60 138.6 0 103.9V34.6zM0 103.9v69.3M120 103.9v69.3M0 173.2l60 34.6 60-34.6' fill='none' stroke='%230b6cc0' stroke-opacity='.06'/%3E%3C/svg%3E");
+ --hex-drop:drop-shadow(0 10px 18px rgba(10,60,120,.10));--hex-photo-drop:drop-shadow(0 12px 22px rgba(10,60,120,.18));
+ --hex-border:#d3dfea;--hex-fill:#fff;--hex-hover-fill:linear-gradient(160deg,#0b6cc0,#0a5fae);--hex-photo-border:#fff;
+ --deco-line:#cfdbe6;--deco-lw-fill:#fff;--num-stroke:#b8cadb;--num-stroke-c:#9db4ca;
+ --tag-bg:#eaf2fa;--tag-bg-odd:#dbe8f5;--tag-bg-even:#edf4fb;--tag-ink:#0b6cc0;
+ --chip-bg:#fff;--chip-hover-bg:#fff;--chip-border:rgba(11,108,192,.28);--chip-ink:#06263f;--chip-hover-ink:#0b6cc0;--chip-shadow:none;--chip-label:#0d2f4a;
+ --vdia-drop:drop-shadow(0 18px 40px rgba(10,60,120,.10));--vdia-bg:#f7fafd;--vdia-grid:#e6eef6;--vdia-edge:none;
+ --wire:#c3d3e3;--stub:#d3dfea;--pad:#c3d3e3;--node-bg:#fff;--node-border:#d3dfea;--node-shadow:0 6px 16px rgba(10,60,120,.06);
+}

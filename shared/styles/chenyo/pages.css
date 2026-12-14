@@ -1,0 +1,23 @@
+/* ===== 辰銪：內頁共用（頁首、左右分欄） ===== */
+.phead{padding:160px 0 140px;position:relative;color:#fff;border-bottom:var(--phead-border)}
+.phead>.wrap{position:relative;z-index:1}
+.phead h1{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:600;letter-spacing:.1em;margin-top:10px}
+.phead p{margin-top:14px;color:rgba(255,255,255,.9);max-width:34em}
+.phead .kicker{color:rgba(255,255,255,.75)}
+/* 照片頁首（服務內容） */
+.phead.photo{background:var(--phead-photo-overlay),var(--img) var(--pos,70% center)/cover;padding-bottom:170px}
+/* 純色塊頁首（關於我們）：下緣淡出到頁面底色 */
+.phead.blue{border-bottom:0}
+.phead.blue::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;background:var(--about-fade);pointer-events:none}
+/* 左色塊 + 右側照片（聯絡我們） */
+.phead.meet{overflow:hidden;background:var(--block-meet)}
+.phead.meet::before{content:"";position:absolute;top:0;right:0;bottom:0;width:66%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 22%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 22%,#000 50%);background:linear-gradient(0deg,rgba(var(--shade),.55) 0%,rgba(var(--shade),0) 34%),var(--img) var(--pos,45% 20%)/cover}
+.phead.meet h1,.phead.meet p{text-shadow:0 2px 14px rgba(3,20,36,.4)}
+@media(max-width:900px){.phead.meet::before{-webkit-mask-image:none;mask-image:none;width:100%;background:linear-gradient(0deg,rgba(var(--shade),.6) 0%,rgba(var(--shade),.25) 45%,rgba(var(--shade),.25) 100%),var(--img) 55% 40%/cover}}
+@media(max-width:760px){.phead{padding:150px 0 110px}.phead.photo{padding-bottom:130px}}
+
+/* 左右分欄（文字 + 照片） */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{aspect-ratio:5/4;border-radius:14px;background:var(--img) center/cover;position:relative}
+.split .ph::after{content:"";position:absolute;right:-18px;bottom:-18px;width:44%;height:44%;border-right:2px solid var(--orange);border-bottom:2px solid var(--orange);border-radius:0 0 14px 0}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:40px}}

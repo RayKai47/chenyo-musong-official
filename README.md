@@ -106,11 +106,19 @@ payload/
   seed/<site>.ts       各家的初始資料
   types/<site>.ts      自動產生的型別（不要手動修改）
 shared/
-  components/          元件（Nav、Footer、Hero、Logo…）
-  lib/                 公司資訊、六大服務、六角形工具
-  styles/              樣式（chenyo.css）
+  components/
+    ui/                共用小元件：Icon、HexBadge、ButtonLink、SectionHeading、HexComb（六角蜂巢排版）
+    chenyo/layout/     辰銪導覽列、頁尾
+    chenyo/sections/   辰銪各區塊（home、services、about、contact、common）
+  lib/
+    chenyo/types.ts    辰銪資料型別
+    chenyo/content/    辰銪靜態內容（文字、照片檔名）← 平常改內容改這裡
+    chenyo/data.ts     資料存取層：頁面只從這裡拿資料（之後可切換成讀 Payload）
+    cms/payload.ts     前台讀 Payload 的開關（CHENYO_CMS=on）
+    icons.ts           線條圖示
+  styles/chenyo/       辰銪樣式：tokens.css（全站色票）＋ 各區塊 CSS
 public/
-  chenyo/  musong/     各家的 logo、圖片
+  chenyo/  musong/     各家的 logo、圖片（辰銪照片在 public/chenyo/img/，來源見 CREDITS.md）
 media/<site>/          後台上傳的圖片（不進 git）
 proxy.ts               網址分流：/about → app/(frontend)/<SITE>/about
 ```
@@ -123,9 +131,18 @@ proxy.ts               網址分流：/about → app/(frontend)/<SITE>/about
 
 兩個程式的建置檔分別放在 `.next-chenyo/`、`.next-musong/`，可以同時啟動。
 
+## 辰銪網站
+
+- 設計依據：B+ 淺色・形狀版的版面，使用**深藍主題**（不提供主題切換）。
+- 頁面：首頁、服務內容、關於我們、聯絡我們。每個 `page.tsx` 只負責「拿資料 → 排區塊」。
+- **改文字／換照片**：`shared/lib/chenyo/content/`。照片放 `public/chenyo/img/`，並更新 `CREDITS.md`。
+- **換顏色**：只改 `shared/styles/chenyo/tokens.css`。檔案裡也預留了淺色主題的色票（`data-theme="light"`）。
+- **服務內容頁版型**：`shared/lib/chenyo/content/site.ts` 的 `SERVICES_LAYOUT`，`"c"` 視差（目前）、`"a"` 蜂巢、`"b"` 斜切。
+- **接後台**：見 [docs/payload-銜接.md](docs/payload-銜接.md)。目前完全不需要後台或資料庫就能跑前台。
+- 線上詢問表單目前只檢查欄位、不會寄出（畫面會提示），接收方式見上面文件。
+- 首頁輪播：網址加 `?still=1` 停止自動播放（截圖用）；系統設定「減少動態效果」時也不自動播放。
+
 ## 備註
 
-- 前端頁面目前仍讀 `shared/lib/` 的固定資料；視覺定案後再改成讀 Payload（Services、SiteSettings）。
-- 首頁 intro 每次開啟網站只播放一次。系統設定「減少動態效果」時直接顯示完成畫面。
 - 網站圖示（favicon）是 `app/(frontend)/chenyo/icon.svg`。
 - 請不要混用 npm，以免產生 package-lock.json。

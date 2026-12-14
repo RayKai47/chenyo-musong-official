@@ -1,0 +1,27 @@
+/* ===== 辰銪：六角形蜂巢（HexComb 組件） =====
+   位置由 HexComb 以百分比算好；桌機與手機各一組，用 media query 切換 */
+.comb{position:relative;width:100%;margin:0 auto}
+.comb-m{display:none}
+@media(max-width:760px){.comb-d{display:none}.comb-m{display:block}}
+.hc{position:absolute;filter:var(--hex-drop);text-decoration:none;color:var(--ink);transition:transform .3s}
+.hc>.b{position:absolute;inset:0;clip-path:var(--hex);background:var(--hex-border);transition:background .3s}
+.hc>.f{position:absolute;inset:1.5px;clip-path:var(--hex);background:var(--hex-fill);transition:background .3s}
+.hc>.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16%}
+.hc svg{width:30px;height:30px;stroke:var(--vivid);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.hc .no{font-family:var(--latin);font-weight:600;font-size:12px;color:var(--orange);letter-spacing:.14em;margin-top:8px;line-height:1}
+.hc h3{font-size:17px;font-weight:700;margin-top:6px;line-height:1.4;letter-spacing:.04em}
+.hc small{display:block;font-family:var(--latin);font-size:10.5px;color:var(--mut);letter-spacing:.06em;margin-top:2px;line-height:1.3}
+a.hc:hover{transform:translateY(-6px)}
+a.hc:hover>.b{background:var(--vivid)}
+a.hc:hover>.f{background:var(--hex-hover-fill)}
+a.hc:hover h3,a.hc:hover small,a.hc:hover p,a.hc:hover h4{color:#fff}
+a.hc:hover svg{stroke:#fff}
+.hc.ph{filter:var(--hex-photo-drop)}
+.hc.ph>.b{background:var(--hex-photo-border)}
+.hc.ph>.f{inset:4px;background:var(--img) center/cover}
+.deco{position:absolute;clip-path:var(--hex);pointer-events:none}
+.deco.o{background:var(--orange)}
+.deco.t{background:var(--vivid);opacity:.9}
+.deco.l{background:var(--deco-line)}
+.deco.l::after{content:"";position:absolute;inset:1.5px;clip-path:var(--hex);background:var(--bg)}
+.deco.lw::after{background:var(--deco-lw-fill)}

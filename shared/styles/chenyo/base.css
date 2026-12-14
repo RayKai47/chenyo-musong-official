@@ -1,0 +1,74 @@
+/* ===== 辰銪：基礎（字體、版心、按鈕、標題、共用小元件）。顏色一律用 tokens.css 的變數 ===== */
+:root{
+ --hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+ --serif:"Noto Serif TC",serif;
+ --latin:Montserrat,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}p{margin:0}h1,h2,h3,h4{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:120px 0}
+.blue{background:url(/chenyo/circuit-light.svg) 0 0/240px 240px,var(--block);color:#fff}
+
+/* 標題 */
+.kicker{font-family:var(--latin);font-weight:600;font-size:12.5px;letter-spacing:.26em;color:var(--accent-text);text-transform:uppercase}
+.kicker.light{color:rgba(255,255,255,.75)}
+h2{margin-top:12px;font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:.08em;line-height:1.5;color:var(--title)}
+.blue h2,.slant h2{color:#fff}
+.lead2{margin-top:16px;color:var(--mut);max-width:36em}
+
+/* 按鈕：o 橘、b 品牌藍、g 白框 */
+.btns{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:6px;font-weight:700;font-size:15px;letter-spacing:.1em;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-family:inherit}
+.btn.g{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn.g:hover{background:rgba(255,255,255,.1)}
+.btn.o{background:var(--orange);color:#fff}
+.btn.o:hover{background:var(--orange-hover)}
+.btn.b{background:var(--vivid);color:#fff}
+.btn.b:hover{background:var(--vivid-hover)}
+.btn.o:hover,.btn.b:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+
+/* 六角形圖示徽章 */
+.badge{width:52px;height:58px;display:grid;place-items:center;background:var(--vivid);clip-path:var(--hex);flex:none}
+.badge svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 淡淡的蜂巢底紋 */
+.hexbg{position:relative;overflow:hidden}
+.hexbg::before{content:"";position:absolute;inset:0;background:var(--hexbg-pattern) 0 0/120px 208px;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 60%);mask:linear-gradient(90deg,transparent 0%,#000 60%)}
+.hexbg>*{position:relative}
+
+/* 數字亮點（14 年 / 軟・硬・韌） */
+.facts{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;grid-auto-flow:column;align-items:baseline;gap:6px 56px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.facts>div{display:contents}
+.facts b{display:block;font-family:var(--latin),"Noto Sans TC",sans-serif;font-size:44px;font-weight:600;color:var(--vivid);line-height:1.05;letter-spacing:.02em}
+.facts b small{font-size:18px;margin-left:4px;font-weight:700}
+.facts div+div b{font-family:var(--serif);font-size:34px;line-height:1.05;letter-spacing:.08em;color:var(--title)}
+.facts span{font-size:13.5px;color:var(--mut)}
+
+/* 服務領域膠囊連結 */
+.fchips{margin-top:24px}
+.fchips>small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--chip-label);margin-bottom:10px}
+.fc{display:flex;flex-wrap:wrap;gap:8px}
+.fc a{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--chip-ink);box-shadow:var(--chip-shadow);transition:border-color .2s,color .2s,transform .2s}
+.fc a:hover{border-color:var(--orange);color:var(--chip-hover-ink);background:var(--chip-hover-bg);transform:translateY(-2px)}
+.fc .badge{width:26px;height:30px}
+.fc .badge svg{width:14px;height:14px}
+
+/* 頁尾上方的行動呼籲（照片由 --img 帶入） */
+.cta{position:relative;color:#fff;text-align:center;padding:120px 0;background:var(--cta-overlay),var(--img) center/cover}
+.cta h2{margin:0;color:#fff}
+.cta p{margin-top:14px;color:rgba(255,255,255,.8)}
+.cta .btns{justify-content:center}
+
+/* 卡片（疊在頁首下緣） */
+.panel{background:var(--surf);border:var(--card-border);border-radius:16px;padding:48px;box-shadow:var(--card-shadow);margin-top:-80px;position:relative;z-index:2}
+
+@media(max-width:760px){
+ .wrap{padding:0 20px}
+ section{padding:80px 0}
+ .panel{padding:30px 24px}
+ .facts{gap:6px 28px}.facts b{font-size:36px}.facts div+div b{font-size:24px}
+}
