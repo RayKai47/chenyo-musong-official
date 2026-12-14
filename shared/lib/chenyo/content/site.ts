@@ -10,7 +10,6 @@ export const site: SiteInfo = {
   fax: "(03) 493-3935",
   email: "lisa_chen@chenyo-tech.com.tw",
   address: "320 桃園市中壢區中園路 200 之 3 號 6 樓",
-  addressNote: "憶聲電子",
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3616.387954281567!2d121.23753267624181!3d24.986930140182917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346821ed369ddfbd%3A0xa750978184ea7b1f!2zMzIw5qGD5ZyS5biC5Lit5aOi5Y2A5YWn5a6a6YeM5Lit5ZyS6LevMjAw5LmLMuiZnzbmqJM!5e0!3m2!1szh-TW!2stw!4v1794383224705!5m2!1szh-TW!2stw",
   description: "辰銪科技有限公司：專注電子產品研發與生產，整合軟體、硬體、韌體，陪客戶把構想做成產品。",
