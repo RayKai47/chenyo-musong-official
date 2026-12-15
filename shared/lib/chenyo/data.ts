@@ -13,6 +13,7 @@ import type { Img, ServiceField, SiteInfo } from "./types";
 import { site, facts, SERVICES_LAYOUT } from "./content/site";
 import { serviceFields } from "./content/services";
 import * as pages from "./content/pages";
+import { pageSeo, type SeoPageKey } from "./content/seo";
 
 /** Payload 上傳的圖片 → 網站用的 Img；沒有圖就用 fallback */
 function mediaToImg(media: number | Media | null | undefined, fallback: Img): Img {
@@ -79,3 +80,8 @@ export const getPageHead = async (page: keyof typeof pages.pageHeads) => pages.p
 export const getCta = async (page: "home" | "services") => ({ ...pages.ctas[page], image: pages.ctas.image });
 export const getAboutContent = async () => ({ intro: pages.aboutIntro, valuesIntro: pages.valuesIntro, values: pages.values });
 export const getInquiryContent = async () => pages.inquiry;
+
+/** 各頁 SEO 文案（目前靜態；之後若後台有 meta 欄位可在此接 CMS） */
+export async function getPageSeo(page: SeoPageKey) {
+  return pageSeo[page];
+}
