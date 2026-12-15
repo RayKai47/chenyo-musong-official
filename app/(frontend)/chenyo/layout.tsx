@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Header } from "@/shared/components/chenyo/layout/Header";
 import { Footer } from "@/shared/components/chenyo/layout/Footer";
 import { getSite } from "@/shared/lib/chenyo/data";
+import { getChenyoMetadataBase } from "@/shared/lib/chenyo/seo";
 // 樣式：tokens.css 是全站色票（換色只改這裡），其餘依區塊分檔
 import "@/shared/styles/chenyo/tokens.css";
 import "@/shared/styles/chenyo/base.css";
@@ -19,8 +20,15 @@ const FONTS =
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
+    metadataBase: getChenyoMetadataBase(),
     title: { default: site.name, template: `%s｜${site.name}` },
+    // 各頁應自行設定 description；此為尚未定義時的後備
     description: site.description,
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      siteName: site.name,
+    },
   };
 }
 

@@ -69,3 +69,15 @@ export type Fact = { value: string; unit?: string; label: string };
 
 /** 服務內容頁版型：A 蜂巢、B 斜切、C 視差 */
 export type ServicesLayout = "a" | "b" | "c";
+
+/** 單頁 SEO（內容層提供；generateMetadata 再組成 Next Metadata） */
+export type PageSeo = {
+  title: string;
+  description: string;
+  /** 訪客網址路徑，例如 "/"、"/about"；配合 metadataBase 組成 canonical */
+  path: string;
+  /** 為 true 時 title 使用 absolute，不套用 layout 的 title.template */
+  absoluteTitle?: boolean;
+  /** Open Graph / Twitter 分享圖；省略則不輸出 og:image */
+  image?: Img;
+};
